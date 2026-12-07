@@ -1,0 +1,24 @@
+services:
+  lifescribe-archive:
+    build: .
+    container_name: lifescribe-archive
+    restart: unless-stopped
+    ports:
+      - "8749:8749"
+    environment:
+      # REQUIRED for non-loopback LAN access (generate a strong random secret >= 12 chars)
+      LIFESCRIBE_LAN_TOKEN: "${LIFESCRIBE_LAN_TOKEN:-change-this-to-a-long-random-lan-token}"
+      LIFESCRIBE_DATA_DIR: "/data"
+    volumes:
+      # Persistent SQLite DB, thumbnails, embeddings, logs, and settings
+      - lifescribe_data:/data
+      # Mount your personal archive folders READ-ONLY (:ro) so source files can never be mutated
+      # - /mnt/vault:/vault:ro
+      # Optional one-way Obsidian Markdown export target folder
+      # - /mnt/obsidian-export:/exports:rw
+    extra_hosts:
+      # Reach a local Ollama / Speaches / LM Studio instance running on the Ubuntu host
+      - "host.docker.internal:host-gateway"
+
+volumes:
+  lifescribe_data:

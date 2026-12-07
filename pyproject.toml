@@ -1,0 +1,65 @@
+[project]
+name = "lifescribe-archive"
+version = "0.4.0"
+description = "Local-first personal data archive, metadata indexer, and analytics platform."
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.30,<1",
+    "pydantic>=2.9,<3",
+    "python-multipart>=0.0.20",
+    "httpx>=0.28,<1",
+    "pypdf>=5,<7",
+    "python-docx>=1.1,<2",
+    "openpyxl>=3.1,<4",
+    "xlrd>=2,<3",
+    "python-pptx>=1,<2",
+    "Pillow>=11,<13",
+    "beautifulsoup4>=4.12,<5",
+    "charset-normalizer>=3,<4",
+    "defusedxml>=0.7,<1",
+    "geonamescache>=3.0.2",
+    "sqlite-vec>=0.1.9",
+    "mcp>=2.3.0",
+    "keyring>=25.7.0",
+    "watchdog>=6.0,<7",
+    "libpff-python>=20261030",
+    "extract-msg>=0.55,<1",
+]
+
+[project.optional-dependencies]
+embeddings = [
+    "fastembed>=0.9.1",
+]
+transcription = [
+    "faster-whisper>=1.1.0",
+]
+ocr = [
+    "pytesseract>=0.3.13",
+    "pypdfium2>=4.30.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8,<10",
+    "ruff>=0.12",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["backend/src/lifescribe"]
+
+[tool.pytest.ini_options]
+pythonpath = ["backend/src", "."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B"]
+ignore = ["B008"]
